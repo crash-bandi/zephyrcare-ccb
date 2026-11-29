@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="ccb-icon-graduation-cap" viewBox="0 0 24 24">
+    <path d="m22 10-10 5L2 10l10-5 10 5Z"/>
+    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+    <path d="M22 10v6"/>
+  </symbol>
+
+  <symbol id="ccb-icon-scale" viewBox="0 0 24 24">
+    <path d="M12 3v18"/>
+    <path d="M5 6h14"/>
+    <path d="m5 6-3 7h6L5 6Z"/>
+    <path d="m19 6-3 7h6l-3-7Z"/>
+    <path d="M8 21h8"/>
+  </symbol>
+
+  <symbol id="ccb-icon-stethoscope" viewBox="0 0 24 24">
+    <path d="M11 2v2"/>
+    <path d="M5 2v2"/>
+    <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/>
+    <path d="M8 15v2a5 5 0 0 0 10 0v-2"/>
+    <circle cx="18" cy="12" r="2"/>
+  </symbol>
+
+  <symbol id="ccb-icon-award" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="6"/>
+    <path d="m8.21 13.89-1 8.11L12 19l4.79 3-1-8.12"/>
+  </symbol>
+
+  <symbol id="ccb-icon-compass" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z"/>
+  </symbol>
+</svg>
