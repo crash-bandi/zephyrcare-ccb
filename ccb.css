@@ -1,3 +1,4 @@
+/*dev branch*/
 /* Imports */
  @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
  @import url('https://fonts.googleapis.com/css2?family=Story+Script&display=swap');
@@ -671,4 +672,672 @@
   .ccb .signal-grid > ul > li + li {
     border-block-start: 1px solid var(--signal-rule);
   }
+}
+
+/* ==================================================
+   CCB: Additional Components
+   ================================================== */
+
+/* ==================================================
+   CCB Component: List Tile
+   ================================================== */
+
+/* Tile collection */
+.ccb .list-tile-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.ccb .list-tile-grid > .list-tile {
+    flex: 1 1 clamp(14rem, 20vw, 18rem);
+    max-width: 24rem;
+}
+
+/* Individual tile */
+.ccb .list-tile {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    min-height: clamp(18rem, 6vw + 16rem, 25rem);
+    padding: clamp(1.5rem, 2.5vw, 2.25rem);
+
+    background: color-mix(
+        in srgb,
+        var(--ccb-fg) 4%,
+        var(--ccb-bg)
+    );
+    border: 1px solid color-mix(
+        in srgb,
+        var(--ccb-fg) 20%,
+        transparent
+    );
+    border-radius: 0.35rem;
+    color: var(--ccb-fg);
+}
+
+/* ==================================================
+   Optional Hover Effects
+   ================================================== */
+
+/* Only enable effects on precise hover devices */
+
+
+/* Reduced motion accessibility */
+
+
+/* ==================================================
+   Tile Content
+   ================================================== */
+
+/* Optional icon */
+.ccb .list-tile-icon {
+    display: block;
+    width: clamp(1.75rem, 2vw, 2.5rem);
+    height: clamp(1.75rem, 2vw, 2.5rem);
+    flex: 0 0 auto;
+    margin-bottom: 1.25rem;
+    color: var(--ccb-accent);
+}
+
+/* Heading */
+.ccb .list-tile h3 {
+    margin: 0;
+    color: var(--ccb-fg);
+    font-family: "adobe-caslon-pro", Georgia, serif;
+    font-size: clamp(1.4rem, 1.85vw, 1.9rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+}
+
+/* Description, if needed */
+.ccb .list-tile-description {
+    margin-top: 0.75rem;
+    color: var(--ccb-fg-muted);
+    font-size: clamp(0.9rem, 1vw, 1.05rem);
+    line-height: 1.5;
+}
+
+/* Item list */
+.ccb .list-tile ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    gap: clamp(0.5rem, 0.7vw, 0.75rem);
+    margin-top: clamp(1rem, 1.5vw, 1.5rem);
+    padding: clamp(0.75rem, 1.25vw, 1.25rem) 0 0;
+
+    border-top: 1px solid color-mix(
+        in srgb,
+        var(--ccb-fg) 18%,
+        transparent
+    );
+}
+
+/* Individual list item */
+.ccb .list-tile li {
+    color: var(--ccb-fg-muted);
+    font-size: clamp(0.9rem, 1vw, 1.05rem);
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* Linked test items */
+.ccb .list-tile li a {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    width: 100%;
+
+    color: var(--ccb-link);
+    font-weight: 500;
+    text-decoration: none;
+
+    transition: color 160ms ease;
+}
+
+/* Arrow indicator */
+.ccb .list-tile li a::after {
+    content: "↗";
+    margin-left: auto;
+
+    font-family: var(--ccb-font);
+    font-size: 0.9em;
+    opacity: 0.65;
+
+    transition:
+        transform 160ms ease,
+        opacity 160ms ease;
+}
+
+/* Linked item hover */
+.ccb .list-tile li a:hover {
+    color: var(--ccb-accent);
+    text-decoration: underline;
+}
+
+.ccb .list-tile li a:hover::after {
+    transform: translate(2px, -2px);
+    opacity: 1;
+}
+
+/* Keyboard accessibility */
+.ccb .list-tile li a:focus-visible {
+    outline: 2px solid var(--ccb-accent);
+    outline-offset: 3px;
+}
+
+/* ==================================================
+   CCB Component: Vertical Sticky Process Flow
+   ================================================== */
+
+.ccb .vertical-sticky-process-flow {
+    --vspf-rule: color-mix(
+        in srgb,
+        var(--ccb-fg) 20%,
+        transparent
+    );
+
+    display: grid;
+    grid-template-columns:
+        minmax(12rem, 0.75fr)
+        minmax(0, 2fr);
+    column-gap: clamp(2rem, 5vw, 6rem);
+    align-items: start;
+    width: 100%;
+}
+
+/* ==================================================
+   Desktop: Sticky Milestone Navigation
+   ================================================== */
+
+.ccb .vspf-rail {
+    position: sticky;
+    top: clamp(5rem, 12vh, 8rem);
+    align-self: start;
+    padding-block: 1rem;
+    margin-bottom: clamp(8rem, 16vh, 16rem);
+}
+
+.ccb .vspf-rail-heading {
+    color: var(--ccb-accent);
+    font-family: "DM Mono", monospace;
+    font-size: clamp(0.7rem, 0.5vw + 0.5rem, 0.85rem);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.ccb .vspf-milestones {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Connecting line */
+.ccb .vspf-milestones::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.75rem;
+    top: 1rem;
+    bottom: 1rem;
+    width: 1px;
+    background: var(--vspf-rule);
+}
+
+.ccb .vspf-milestone {
+    position: relative;
+    list-style: none;
+}
+
+.ccb .vspf-milestone button {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+
+    width: 100%;
+    padding: clamp(0.65rem, 1vw, 1rem) 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+
+    color: var(--ccb-fg-muted);
+    font-family: var(--ccb-font);
+    font-size: clamp(0.85rem, 0.6vw + 0.55rem, 1rem);
+    font-weight: 400;
+    line-height: 1.3;
+
+    opacity: 0.6;
+    transition:
+        color 250ms ease-in-out,
+        opacity 250ms ease-in-out;
+}
+
+/* Milestone indicator */
+.ccb .vspf-marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: 0 0 1.5rem;
+
+    border: 1px solid var(--vspf-rule);
+    border-radius: 50%;
+    background: var(--ccb-bg);
+
+    color: var(--ccb-fg-muted);
+    font-family: "DM Mono", monospace;
+    font-size: 0.55rem;
+
+    transition:
+        background-color 250ms ease-in-out,
+        border-color 250ms ease-in-out,
+        color 250ms ease-in-out,
+        transform 250ms ease-in-out;
+}
+
+/* Active milestone */
+.ccb .vspf-milestone.is-active button {
+    color: var(--ccb-fg);
+    font-weight: 500;
+    opacity: 1;
+}
+
+.ccb .vspf-milestone.is-active .vspf-marker {
+    background: var(--ccb-accent);
+    border-color: var(--ccb-accent);
+    color: var(--ccb-bg);
+    transform: scale(1.2);
+}
+
+
+
+.ccb .vspf-milestone button:focus-visible {
+    outline: 2px solid var(--ccb-accent);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+}
+
+/* Continued support divider */
+.ccb .vspf-milestone.support-start {
+    margin-top: clamp(1rem, 2vw, 1.75rem);
+    padding-top: clamp(1rem, 2vw, 1.75rem);
+    border-top: 1px solid var(--vspf-rule);
+}
+
+/* ==================================================
+   Desktop: Scrolling Content
+   ================================================== */
+
+.ccb .vspf-content {
+    min-width: 0;
+}
+
+.ccb .vspf-step {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+
+    min-height: clamp(26.6rem, 76svh, 51.3rem);
+    padding-block: clamp(3rem, 6vw, 6rem);
+    scroll-margin-top: 15vh;
+}
+
+.ccb .vspf-step + .vspf-step {
+    border-top: 1px solid var(--vspf-rule);
+}
+
+/* Mobile-only accordion elements */
+.ccb .vspf-accordion-trigger {
+    display: none;
+}
+
+/* Section label */
+.ccb .vspf-step-label {
+    color: var(--ccb-accent);
+    font-family: "DM Mono", monospace;
+    font-size: clamp(0.75rem, 0.5vw + 0.5rem, 0.9rem);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+
+/* Step heading */
+.ccb .vspf-step h3 {
+    color: var(--ccb-fg);
+    font-family: "adobe-caslon-pro", Georgia, serif;
+    font-size: clamp(2rem, 3vw + 0.75rem, 3.5rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+/* Description paragraphs */
+.ccb .vspf-step p {
+    max-width: 65ch;
+    color: var(--ccb-fg-muted);
+    font-size: clamp(1rem, 0.65vw + 0.65rem, 1.2rem);
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.ccb .vspf-step p + p {
+    margin-top: 1em;
+}
+
+/* Continued support distinction */
+.ccb .vspf-step.is-support .vspf-step-label {
+    color: var(--ccb-emphasis);
+}
+
+/* ==================================================
+   Mobile: Expandable Editorial Panels
+   ================================================== */
+
+
+
+/* ==================================================
+   Reduced Motion Accessibility
+   ================================================== */
+
+/* ==================================================
+   Component Responsive and Interaction Overrides
+   ================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+/* Enable transitions and default dimming */
+    .ccb .list-tile.hover-effect,
+    .ccb .list-tile-grid.hover-effect > .list-tile {
+        position: relative;
+        opacity: 0.85;
+
+        transition:
+            transform 250ms ease-in-out,
+            box-shadow 250ms ease-in-out,
+            opacity 250ms ease-in-out;
+    }
+
+    /* Standalone tile: grow and brighten */
+    .ccb .list-tile.hover-effect:hover {
+        transform: scale(1.04);
+        opacity: 1;
+        z-index: 1;
+
+        box-shadow: 0 8px 24px color-mix(
+            in srgb,
+            var(--ccb-fg) 12%,
+            transparent
+        );
+    }
+
+    /* Grid: shrink and dim non-hovered siblings */
+    .ccb .list-tile-grid.hover-effect:has(> .list-tile:hover)
+        > .list-tile:not(:hover) {
+        transform: scale(0.96);
+        opacity: 0.60;
+    }
+
+    /* Grid: grow and brighten hovered tile */
+    .ccb .list-tile-grid.hover-effect > .list-tile:hover {
+        transform: scale(1.04);
+        opacity: 1;
+        z-index: 1;
+
+        box-shadow: 0 8px 24px color-mix(
+            in srgb,
+            var(--ccb-fg) 12%,
+            transparent
+        );
+    }
+
+.ccb .vspf-milestone button:hover {
+        color: var(--ccb-accent);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+.ccb .list-tile.hover-effect,
+    .ccb .list-tile-grid.hover-effect > .list-tile {
+        transition: none;
+    }
+
+    .ccb .list-tile.hover-effect:hover,
+    .ccb .list-tile-grid.hover-effect > .list-tile:hover,
+    .ccb .list-tile-grid.hover-effect:has(> .list-tile:hover)
+        > .list-tile:not(:hover) {
+        transform: none;
+    }
+
+.ccb .vspf-milestone button,
+    .ccb .vspf-marker,
+    .ccb .vspf-accordion-trigger::after,
+    .ccb .vspf-step {
+        transition: none;
+    }
+
+    .ccb .vspf-milestone.is-active .vspf-marker {
+        transform: none;
+    }
+}
+
+@media (pointer: coarse) {
+.ccb .list-tile li a {
+      padding-block: 0.425rem;
+  }
+}
+
+@media (max-width: 760px) {
+.ccb .vertical-sticky-process-flow {
+        display: block;
+    }
+
+    /* Hide desktop milestone navigation */
+    .ccb .vspf-rail {
+        display: none;
+    }
+
+    /* Stack individual panels */
+    .ccb .vspf-content {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.75rem, 2vw, 1.25rem);
+        border: 0;
+    }
+
+    /* Individual editorial panel */
+    .ccb .vspf-step {
+        display: block;
+        box-sizing: border-box;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+
+        background: color-mix(
+            in srgb,
+            var(--ccb-fg) 4%,
+            var(--ccb-bg)
+        );
+
+        border: 1px solid var(--vspf-rule);
+        border-radius: 0.5rem;
+        scroll-margin-top: 5rem;
+
+        transition:
+            background-color 250ms ease-in-out,
+            border-color 250ms ease-in-out;
+    }
+
+    /* Override desktop separators */
+    .ccb .vspf-step + .vspf-step,
+    .ccb .vspf-step:first-child {
+        border: 1px solid var(--vspf-rule);
+    }
+
+    /* Expanded panel */
+    .ccb .vspf-step.is-open {
+        background: color-mix(
+            in srgb,
+            var(--ccb-accent) 5%,
+            var(--ccb-bg)
+        );
+
+        border-color: color-mix(
+            in srgb,
+            var(--ccb-accent) 35%,
+            transparent
+        );
+    }
+
+    /* ----------------------------------------------
+       Panel Header
+       ---------------------------------------------- */
+
+    .ccb .vspf-accordion-trigger {
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+
+        width: 100%;
+        gap: clamp(0.75rem, 2vw, 1.25rem);
+        padding: clamp(1.25rem, 3vw, 1.75rem);
+
+        border: 0;
+        background: transparent;
+        color: var(--ccb-fg);
+        font-family: var(--ccb-font);
+        text-align: left;
+        cursor: pointer;
+    }
+
+    /* Hide the numbered marker */
+    .ccb .vspf-accordion-number {
+        display: none;
+    }
+
+    /* Heading and subtitle group */
+    .ccb .vspf-accordion-heading {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 0.35rem;
+        min-width: 0;
+    }
+
+    /* Editorial panel title */
+    .ccb .vspf-accordion-title {
+        color: var(--ccb-fg);
+        font-family: "adobe-caslon-pro", Georgia, serif;
+        font-size: clamp(1.4rem, 3.5vw, 1.85rem);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+    }
+
+    /* Supporting subtitle */
+    .ccb .vspf-accordion-subtitle {
+        display: block;
+        color: var(--ccb-fg-muted);
+        font-family: var(--ccb-font);
+        font-size: clamp(0.8rem, 1vw + 0.7rem, 0.95rem);
+        font-weight: 400;
+        line-height: 1.4;
+    }
+
+    /* Chevron indicator */
+    .ccb .vspf-accordion-trigger::after {
+        content: "⌄";
+        display: block;
+        flex: 0 0 auto;
+
+        color: var(--ccb-accent);
+        font-family: var(--ccb-font);
+        font-size: 1.5rem;
+        font-weight: 400;
+        line-height: 1;
+
+        transform: translateY(-0.2em);
+        transition: transform 250ms ease-in-out;
+    }
+
+    .ccb .vspf-step.is-open
+        .vspf-accordion-trigger::after {
+        transform: translateY(0.15em) rotate(180deg);
+    }
+
+    /* Keyboard accessibility */
+    .ccb .vspf-accordion-trigger:focus-visible {
+        outline: 2px solid var(--ccb-accent);
+        outline-offset: -4px;
+        border-radius: 0.5rem;
+    }
+
+    /* ----------------------------------------------
+       Expanded Content
+       ---------------------------------------------- */
+
+    /*
+       Only hide collapsed panels after the controller
+       has initialized successfully.
+    */
+    .ccb .vertical-sticky-process-flow.vspf-enhanced
+        .vspf-step:not(.is-open)
+        .vspf-step-content {
+        display: none;
+    }
+
+    .ccb .vspf-step-content {
+        padding:
+            0
+            clamp(1.25rem, 3vw, 1.75rem)
+            clamp(1.5rem, 4vw, 2.25rem);
+    }
+
+    /* Mobile headers replace desktop headings */
+    .ccb .vspf-step h3 {
+        display: none;
+    }
+
+    /* Hide repeated step labels */
+    .ccb .vspf-step-label {
+        display: none;
+    }
+
+    /* Preserve labels for continued support */
+    .ccb .vspf-step.is-support .vspf-step-label {
+        display: block;
+        color: var(--ccb-emphasis);
+        font-size: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Description typography */
+    .ccb .vspf-step p {
+        max-width: 65ch;
+        color: var(--ccb-fg-muted);
+        font-size: clamp(0.95rem, 1vw + 0.75rem, 1.1rem);
+        font-weight: 400;
+        line-height: 1.7;
+    }
+
+    .ccb .vspf-step p + p {
+        margin-top: 1em;
+    }
 }

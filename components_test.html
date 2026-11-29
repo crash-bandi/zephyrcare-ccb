@@ -1,0 +1,403 @@
+<!-- CCB Squarespace test fixture: paste into one Code Block.
+     Requires ccb.css through Header Code Injection; no other external resources. -->
+<style>
+    /* Harness-only layout. Do not copy these rules into ccb.css. */
+    .ccb-component-test.test-shell { box-sizing: border-box; width: 100%; background: #f2f4f8; font-family: Inter, Arial, sans-serif; max-width: 1280px; margin: 0 auto; padding: clamp(1rem, 4vw, 3.5rem); }
+    .test-header { padding: 2rem clamp(1.25rem, 3vw, 3rem); background: #0e0a44; color: #fff; border-radius: 1rem; }
+    .test-header h1 { margin: .35rem 0 .75rem; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; }
+    .test-header p { margin: 0; max-width: 70ch; line-height: 1.6; }
+    .test-index { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+    .test-index a { display: inline-block; color: #fff; border: 1px solid #9ba7d2; border-radius: 99px; text-decoration: none; padding: .45rem .8rem; font-size: .85rem; }
+    .test-case { margin-block: clamp(1.5rem, 3.5vw, 3rem); padding: clamp(1.5rem, 3.5vw, 3rem); border-radius: .75rem; background: white; }
+    .test-case.dark { background: #0e0a44; }
+    .test-case > .ccb > .test-intro { margin-bottom: clamp(1.25rem, 3vw, 2.5rem); }
+    .test-case .test-intro h2 { margin-top: .35rem; }
+    .test-case .test-intro p { margin-top: .8rem; max-width: 75ch; }
+    .test-caption { font: 500 .75rem/1.5 ui-monospace, Consolas, monospace; color: #655e87; margin: 1.1rem 0 .5rem; }
+    .dark .test-caption { color: #b6b9ce; }
+    .test-demo-box { padding: 1.25rem; border: 1px dashed #b5b9c9; border-radius: .4rem; }
+    .dark .test-demo-box { border-color: #657095; }
+    .test-swatch { border: 1px solid currentColor; border-radius: .35rem; padding: 1rem; flex: 1 1 12rem; }
+    .test-spacer { height: 1rem; }
+    .test-mini { max-width: 38rem; }
+    .test-narrow { max-width: 25rem; }
+    .test-grid-gap { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: 1rem; }
+    .test-a11y { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .test-links a { overflow-wrap: anywhere; }
+    .test-bottom { text-align: center; padding: 1.5rem; color: #49476a; }
+    @media (max-width: 760px) {
+      .test-case { padding: 1.25rem; }
+      .test-header { border-radius: .5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      
+    }
+  </style>
+<main class="test-shell ccb-component-test">
+  <header class="test-header">
+    <p>Zephyr Care / CCB / Visual QA</p>
+    <h1>CCB Component Test</h1>
+    <p>A standalone fixture for visual regression and responsive testing. Each section names the exact CCB selector(s) being exercised. Paragraphs use Lorem ipsum; other copy identifies test states and interactions. Resize to 760px, 544px, and 900px; test hover, keyboard focus and reduced motion.</p>
+    <nav aria-label="Component index">
+      <ul class="test-index">
+        <li><a href="#foundation">Foundation</a></li>
+        <li><a href="#layouts">Layouts</a></li>
+        <li><a href="#text">Typography</a></li>
+        <li><a href="#lists">Lists</a></li>
+        <li><a href="#signals">Signal layouts</a></li>
+        <li><a href="#editorial">Editorial sequence</a></li>
+        <li><a href="#tiles">List tiles</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#buttons">Buttons</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#process">Process flow</a></li>
+        <li><a href="#themes">Dark theme</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="test-case" id="foundation" aria-labelledby="foundation-title">
+    <div class="ccb ccb-light">
+      <div class="test-intro">
+        <span class="eyebrow">.ccb · .ccb-light · .hero-viewport</span>
+        <h2 id="foundation-title">Foundation and hero viewport</h2>
+        <p>Tests global component tokens, inherited fonts, colors, resets and a hero-viewport class. The full-height Squarespace integration selector <code>.page-section:has(.ccb.hero-viewport)</code> requires Squarespace's <code>.page-section</code> wrapper and is not reproduced here.</p>
+      </div>
+      <div class="hero-viewport test-demo-box">
+        <p class="eyebrow">.hero-viewport</p>
+        <h2 class="h2-small">Clarity begins with good structure.</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin dignissim, magna id cursus dignissim, velit sem semper elit, a sodales nisl purus ac libero.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="test-case" id="layouts" aria-labelledby="layouts-title">
+    <div class="ccb ccb-light">
+      <div class="test-intro">
+        <span class="eyebrow">.flex-horizontal · .flex-vertical · .flex-center · .flex-title · .flex-body</span>
+        <h2 id="layouts-title">Layout primitives</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque vitae ipsum vitae mauris facilisis luctus.</p>
+      </div>
+      <p class="test-caption">.flex-horizontal with .flex-title and .flex-body</p>
+      <div class="flex-horizontal test-demo-box">
+        <div class="flex-title"><h3>Left-hand title column</h3></div>
+        <div class="flex-body"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris vel nisi at mauris rutrum sodales.</p><p>Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.</p></div>
+      </div>
+      <p class="test-caption">.flex-vertical with .flex-center and .text-center</p>
+      <div class="flex-vertical test-demo-box">
+        <div class="flex-center"><p class="eyebrow">Centered content</p><h3 class="text-center">A centered headline</h3></div>
+        <p class="text-center">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam commodo ultricies lectus.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="test-case" id="text" aria-labelledby="text-title">
+    <div class="ccb ccb-light">
+      <div class="test-intro">
+        <span class="eyebrow">h2 · h3 · .h2-small · .eyebrow · .emphasis · .quote · text-sketch-*</span>
+        <h2 id="text-title">Typography and decorative text</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ac orci ac felis mollis pretium.</p>
+      </div>
+      <div class="flex-vertical">
+        <p class="test-caption">h2 + .h2-small + h3 + p</p>
+        <h2>Display-level heading</h2>
+        <h2 class="h2-small">Smaller display heading (.h2-small)</h2>
+        <h3>Secondary heading</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam laoreet nibh vel turpis consequat, nec viverra lorem suscipit.</p>
+        <p class="test-caption">.emphasis and sketch underline</p>
+        <p>Some <span class="emphasis">handwritten emphasis</span> and a <span class="text-sketch-underline">sketched underline</span> in context.</p>
+        <p class="test-caption">.text-sketch-circle (requires inline SVG stroke)</p>
+        <h3>Keep <span class="text-sketch-circle">this phrase<svg class="text-sketch-circle__stroke" viewBox="0 0 240 80" preserveAspectRatio="none" aria-hidden="true"><path d="M15 42 C 4 11, 208 0, 229 33 C 249 67, 36 91, 13 56 C 5 49, 9 34, 19 22"/></svg></span> visible.</h3>
+        <p class="test-caption">.quote</p>
+        <blockquote class="quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur viverra nisl non erat suscipit.</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="test-case" id="lists" aria-labelledby="lists-title">
+    <div class="ccb ccb-light">
+      <div class="test-intro">
+        <span class="eyebrow">.standard-list · .flex-list · .flex-horizontal</span>
+        <h2 id="lists-title">List components</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer a sapien sed erat tempor pretium.</p>
+      </div>
+      <div class="flex-horizontal">
+        <div class="flex-title">
+          <h3>Standard list</h3>
+          <ul class="standard-list"><li>First standard list item</li><li>Second standard list item</li><li>Third standard list item</li></ul>
+        </div>
+        <ul class="flex-list" aria-label="Flex list example">
+          <li>First flex-list item</li><li>Second flex-list item</li><li>Third flex-list item</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="test-case" id="signals" aria-labelledby="signals-title">
+    <div class="ccb ccb-light">
+      <div class="test-intro">
+        <span class="eyebrow">.signal-grid · .signal-column</span>
+        <h2 id="signals-title">Signal layouts</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean bibendum leo sed turpis ultricies consequat.</p>
+      </div>
+      <p class="test-caption">.signal-grid — 2×2; stacks at 544px</p>
+      <div class="signal-grid"><ul>
+        <li><h3>Signal one</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></li>
+        <li><h3>Signal two</h3><p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></li>
+        <li><h3>Signal three</h3><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p></li>
+        <li><h3>Signal four</h3><p>Duis aute irure dolor in reprehenderit in voluptate velit esse.</p></li>
+      </ul></div>
+      <p class="test-caption">.signal-column — single-column dividers</p>
+      <div class="signal-column"><ul>
+        <li><h3>Column one</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></li>
+        <li><h3>Column two</h3><p>Praesent faucibus interdum tortor, in tempor orci luctus ac.</p></li>
+        <li><h3>Column three</h3><p>Etiam posuere sem id tortor pharetra tempus.</p></li>
+      </ul></div>
+      <p class="test-caption">.flex-horizontal &gt; .signal-grid and .flex-vertical &gt; .signal-grid</p>
+      <div class="flex-horizontal">
+        <div class="flex-title"><h3>Nested horizontal grid</h3></div>
+        <div class="signal-grid"><ul><li><h3>Alpha</h3><p>Lorem ipsum dolor sit amet.</p></li><li><h3>Beta</h3><p>Consectetur adipiscing elit.</p></li></ul></div>
+      </div>
+      <div class="test-spacer"></div>
+      <div class="flex-vertical"><div class="signal-grid"><ul><li><h3>Full-width A</h3><p>Lorem ipsum dolor sit amet.</p></li><li><h3>Full-width B</h3><p>Consectetur adipiscing elit.</p></li></ul></div></div>
+    </div>
+  </section>
+
+  <section class="test-case" id="editorial" aria-labelledby="editorial-title">
+    <div class="ccb ccb-light">
+      <div class="test-intro">
+        <span class="eyebrow">.editorial-sequence</span>
+        <h2 id="editorial-title">Editorial sequence</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris viverra mauris ac mauris rhoncus.</p>
+      </div>
+      <ol class="editorial-sequence">
+        <li><div><h3>First consideration</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec quis arcu in justo dignissim egestas.</p></div></li>
+        <li><div><h3>Second consideration</h3><p>Praesent sagittis nibh eu magna rhoncus, quis hendrerit sapien lobortis.</p></div></li>
+        <li><div><h3>Third consideration</h3><p>Etiam aliquam lorem sed lectus ornare, id tincidunt arcu efficitur.</p></div></li>
+        <li><div><h3>Fourth consideration</h3><p>Curabitur elementum felis in placerat dictum, nulla turpis congue nunc.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="test-case" id="tiles" aria-labelledby="tiles-title">
+    <div class="ccb ccb-light">
+      <div class="test-intro">
+        <span class="eyebrow">.list-tile-grid · .list-tile · .hover-effect</span>
+        <h2 id="tiles-title">List tiles and interaction</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Hover across the tiles, use Tab to focus links, and verify touch target padding on touch devices.</p>
+      </div>
+      <div class="list-tile-grid hover-effect">
+        <article class="list-tile">
+          <svg class="list-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          <h3>Linked category</h3>
+          <p class="list-tile-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <ul><li><a href="#tiles">Linked item A</a></li><li><a href="#tiles">Linked item B</a></li><li><a href="#tiles">Linked item C</a></li></ul>
+        </article>
+        <article class="list-tile">
+          <svg class="list-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+          <h3>Mixed category</h3>
+          <ul><li><a href="#tiles">Linked item D</a></li><li>Plain item (no link)</li><li><a href="#tiles">Linked item E</a></li></ul>
+        </article>
+        <article class="list-tile">
+          <h3>Text-only category</h3>
+          <p class="list-tile-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque consequat magna sed aliquet luctus.</p>
+          <ul><li>Static description</li><li><a href="#tiles">Another link</a></li></ul>
+        </article>
+      </div>
+      <p class="test-caption">.list-tile.hover-effect — standalone (not in a hover-effect grid)</p>
+      <div class="test-narrow"><article class="list-tile hover-effect"><h3>Standalone tile</h3><p class="list-tile-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><ul><li><a href="#tiles">Focus and hover test</a></li></ul></article></div>
+    </div>
+  </section>
+
+  <section class="test-case" id="pricing" aria-labelledby="pricing-title">
+    <div class="ccb ccb-light pricing">
+      <div class="test-intro">
+        <span class="eyebrow">.ccb.pricing · .pricing-grid · .price-card-*</span>
+        <h2 id="pricing-title">Pricing cards and note</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Testing responsive stacking at 900px.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card price-card-intake">
+          <p class="price-card-step">01 / Intake</p><h3 class="price-card-name">Initial Intake</h3>
+          <p class="price-card-price">$200</p>
+          <p class="price-card-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.</p>
+          <p class="price-card-total">Total: $200</p>
+        </article>
+        <article class="price-card">
+          <p class="price-card-step">02 / Standard</p><h3 class="price-card-name">Standard Evaluation</h3>
+          <p class="price-card-price">$1,000</p>
+          <p class="price-card-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.</p>
+          <p class="price-card-total">Total with intake: $1,200</p>
+        </article>
+        <article class="price-card price-card-featured">
+          <p class="price-card-step">03 / Featured</p><h3 class="price-card-name">Combined Evaluation</h3>
+          <p class="price-card-price">$2,000</p>
+          <p class="price-card-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.</p>
+          <p class="price-card-total">Total with intake: $2,200</p>
+        </article>
+      </div>
+      <p class="pricing-note">Lorem ipsum dolor sit amet, consectetur adipiscing elit. <a href="#pricing">Sample pricing note link</a>.</p>
+    </div>
+  </section>
+
+  <section class="test-case" id="buttons" aria-labelledby="buttons-title">
+    <div class="ccb ccb-light">
+      <div class="test-intro">
+        <span class="eyebrow">.button-row · .button · .button-secondary</span>
+        <h2 id="buttons-title">Buttons and interactive links</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Check hover, scaling, arrow shift and visible keyboard focus.</p>
+      </div>
+      <div class="button-row"><a class="button" href="#buttons">Primary action</a></div>
+      <div class="button-row"><a class="button button-secondary" href="#buttons">Secondary action</a></div>
+      <p class="test-caption">.ccb a — default inline link</p>
+      <p class="test-links">Lorem ipsum <a href="#buttons">default CCB link</a> dolor sit amet, consectetur adipiscing elit.</p>
+    </div>
+  </section>
+
+  <section class="test-case" id="faq" aria-labelledby="faq-title">
+    <div class="ccb ccb-light">
+      <div class="test-intro">
+        <span class="eyebrow">.faq-list · .faq-item · .faq-question · .faq-answer</span>
+        <h2 id="faq-title">FAQ accordion</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Native details/summary requires no JavaScript.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open><summary class="faq-question">First FAQ question (expanded by default)</summary><div class="faq-answer"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer lacinia ornare metus quis efficitur.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Second FAQ question (click to expand)</summary><div class="faq-answer"><p>Curabitur malesuada nisl a ex aliquet tristique. Vestibulum euismod sapien id arcu ultrices.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Third FAQ question (keyboard test)</summary><div class="faq-answer"><p>Suspendisse tristique nisi vel sapien commodo, vitae hendrerit metus volutpat.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="test-case" id="process" aria-labelledby="process-title">
+    <div class="ccb ccb-light">
+      <div class="test-intro">
+        <span class="eyebrow">.vertical-sticky-process-flow · .vspf-* · .is-support</span>
+        <h2 id="process-title">Vertical sticky process flow</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Desktop: scroll to follow the sticky rail; select a milestone to jump. At 760px and below: expand mobile editorial panels.</p>
+      </div>
+      <div class="vertical-sticky-process-flow" aria-label="Component process demonstration">
+        <nav class="vspf-rail" aria-label="Test process milestones">
+          <div class="vspf-rail-heading">Test journey</div>
+          <ol class="vspf-milestones">
+            <li class="vspf-milestone is-active"><button type="button" aria-current="step"><span class="vspf-marker">01</span><span>Getting started</span></button></li>
+            <li class="vspf-milestone"><button type="button"><span class="vspf-marker">02</span><span>Evaluation</span></button></li>
+            <li class="vspf-milestone"><button type="button"><span class="vspf-marker">03</span><span>Report</span></button></li>
+            <li class="vspf-milestone support-start"><button type="button"><span class="vspf-marker">04</span><span>Follow-up support</span></button></li>
+          </ol>
+        </nav>
+        <div class="vspf-content">
+          <article class="vspf-step is-open">
+            <button type="button" class="vspf-accordion-trigger" aria-expanded="true"><span class="vspf-accordion-number">01</span><span class="vspf-accordion-heading"><span class="vspf-accordion-title">Getting started</span><span class="vspf-accordion-subtitle">Understanding the needs</span></span></button>
+            <div class="vspf-step-content"><div class="vspf-step-label">Step 01 / Getting started</div><h3>Getting started</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec nisi sed nibh lacinia dictum. Donec maximus urna ante, sed posuere libero egestas non.</p><p>Vestibulum rutrum dui vel tempor finibus. Sed ac augue et quam aliquet suscipit.</p></div>
+          </article>
+          <article class="vspf-step">
+            <button type="button" class="vspf-accordion-trigger" aria-expanded="false"><span class="vspf-accordion-number">02</span><span class="vspf-accordion-heading"><span class="vspf-accordion-title">Evaluation</span><span class="vspf-accordion-subtitle">A closer look</span></span></button>
+            <div class="vspf-step-content"><div class="vspf-step-label">Step 02 / Evaluation</div><h3>Evaluation</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce fringilla lacus quis volutpat condimentum.</p><p>Praesent sit amet quam nec leo interdum venenatis. Cras lobortis massa in purus ultricies hendrerit.</p></div>
+          </article>
+          <article class="vspf-step">
+            <button type="button" class="vspf-accordion-trigger" aria-expanded="false"><span class="vspf-accordion-number">03</span><span class="vspf-accordion-heading"><span class="vspf-accordion-title">Report</span><span class="vspf-accordion-subtitle">Putting the findings together</span></span></button>
+            <div class="vspf-step-content"><div class="vspf-step-label">Step 03 / Report</div><h3>Report</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam erat volutpat. Integer eleifend lorem sed justo efficitur euismod.</p><p>Vestibulum dictum mi sit amet erat pellentesque convallis.</p></div>
+          </article>
+          <article class="vspf-step is-support">
+            <button type="button" class="vspf-accordion-trigger" aria-expanded="false"><span class="vspf-accordion-number">04</span><span class="vspf-accordion-heading"><span class="vspf-accordion-title">Follow-up support</span><span class="vspf-accordion-subtitle">Continued support</span></span></button>
+            <div class="vspf-step-content"><div class="vspf-step-label">Continued support / If needed</div><h3>Follow-up support</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus auctor viverra lorem a placerat.</p><p>Mauris id odio condimentum, molestie eros non, facilisis nisl.</p></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="test-case dark" id="themes" aria-labelledby="themes-title">
+    <div class="ccb ccb-dark">
+      <div class="test-intro">
+        <span class="eyebrow">.ccb-dark · .ccb-light · theme tokens</span>
+        <h2 id="themes-title">Dark theme and token inheritance</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Confirm contrast, accent, links, and nested theme boundaries.</p>
+      </div>
+      <div class="flex-horizontal">
+        <div class="test-swatch">
+          <h3>Dark theme card</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean nec tincidunt mauris.</p>
+          <p><a href="#themes">Dark theme link</a> and <span class="emphasis">emphasis</span>.</p>
+        </div>
+        <div class="test-swatch">
+          <h3>Dark theme list</h3>
+          <ul class="standard-list"><li>Theme item one</li><li>Theme item two</li></ul>
+          <div class="button-row"><a class="button" href="#themes">Dark action</a></div>
+        </div>
+      </div>
+      <p class="test-caption">.ccb-light nested inside a dark section</p>
+      <div class="ccb ccb-light test-demo-box" style="background:var(--ccb-bg)">
+        <h3>Light theme override</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sed odio a turpis hendrerit interdum.</p>
+      </div>
+    </div>
+  </section>
+  <footer class="test-bottom">CCB development fixture · internal visual verification · noindex</footer>
+</main>
+<script>
+/* Minimal standalone harness for .vertical-sticky-process-flow.
+   The CSS defines visuals; the live Squarespace site handles its own controller. */
+(() => {
+  const root = document.querySelector(".ccb-component-test #process .vertical-sticky-process-flow");
+  if (!root) return;
+  const steps = [...root.querySelectorAll(".vspf-step")];
+  const milestones = [...root.querySelectorAll(".vspf-milestone")];
+  const nav = milestones.map(el => el.querySelector("button"));
+  const toggles = steps.map(el => el.querySelector(".vspf-accordion-trigger"));
+  const mobile = matchMedia("(max-width: 760px)");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let openIndex = 0, activeIndex = 0, pending = false;
+  function setActive(index) {
+    if (index < 0 || index >= steps.length) return;
+    activeIndex = index;
+    milestones.forEach((el, i) => {
+      el.classList.toggle("is-active", i === index);
+      if (i === index) nav[i].setAttribute("aria-current", "step");
+      else nav[i].removeAttribute("aria-current");
+    });
+  }
+  function setOpen(index) {
+    openIndex = index;
+    steps.forEach((el, i) => {
+      const open = i === index;
+      el.classList.toggle("is-open", open);
+      toggles[i].setAttribute("aria-expanded", String(open));
+    });
+  }
+  nav.forEach((button, i) => button.addEventListener("click", () => {
+    setActive(i);
+    steps[i].scrollIntoView({behavior: reducedMotion.matches ? "auto" : "smooth", block: "start"});
+  }));
+  const id = "ccb-process-test";
+  steps.forEach((step, i) => {
+    const panel = step.querySelector(".vspf-step-content");
+    panel.id = id + "-panel-" + i;
+    toggles[i].setAttribute("aria-controls", panel.id);
+    toggles[i].addEventListener("click", () => {
+      if (mobile.matches) setOpen(openIndex === i ? -1 : i);
+    });
+  });
+  function updateActive() {
+    pending = false;
+    if (mobile.matches) return;
+    const y = innerHeight * 0.4;
+    let nearest = 0, distance = Infinity;
+    steps.forEach((step, i) => {
+      const r = step.getBoundingClientRect();
+      const delta = y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0;
+      if (delta < distance) { distance = delta; nearest = i; }
+    });
+    setActive(nearest);
+  }
+  addEventListener("scroll", () => {
+    if (mobile.matches || pending) return;
+    pending = true;
+    requestAnimationFrame(updateActive);
+  }, {passive: true});
+  function modeChange() { if (mobile.matches) setOpen(0); else updateActive(); }
+  modeChange();
+  root.classList.add("vspf-enhanced");
+  mobile.addEventListener("change", modeChange);
+})();
+</script>
