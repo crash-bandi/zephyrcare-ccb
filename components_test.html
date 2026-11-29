@@ -1,19 +1,8 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>CCB Component Test | Zephyr Care</title>
-  <meta name="description" content="Internal visual regression and interaction test for Zephyr Care CCB styles.">
-  <!-- Relative to this file: works locally with ccb.css and after GitHub Pages publication. -->
-  <link rel="stylesheet" href="./ccb.css">
-  <style>
+<!-- CCB Squarespace test fixture: paste into one Code Block.
+     Requires ccb.css through Header Code Injection; no other external resources. -->
+<style>
     /* Harness-only layout. Do not copy these rules into ccb.css. */
-    :root { color-scheme: light; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: #f2f4f8; font-family: Inter, Arial, sans-serif; }
-    .test-shell { max-width: 1280px; margin: 0 auto; padding: clamp(1rem, 4vw, 3.5rem); }
+    .ccb-component-test.test-shell { box-sizing: border-box; width: 100%; background: #f2f4f8; font-family: Inter, Arial, sans-serif; max-width: 1280px; margin: 0 auto; padding: clamp(1rem, 4vw, 3.5rem); }
     .test-header { padding: 2rem clamp(1.25rem, 3vw, 3rem); background: #0e0a44; color: #fff; border-radius: 1rem; }
     .test-header h1 { margin: .35rem 0 .75rem; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; }
     .test-header p { margin: 0; max-width: 70ch; line-height: 1.6; }
@@ -41,12 +30,10 @@
       .test-header { border-radius: .5rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
+      
     }
   </style>
-</head>
-<body>
-<main class="test-shell">
+<main class="test-shell ccb-component-test">
   <header class="test-header">
     <p>Zephyr Care / CCB / Visual QA</p>
     <h1>CCB Component Test</h1>
@@ -352,7 +339,7 @@
 /* Minimal standalone harness for .vertical-sticky-process-flow.
    The CSS defines visuals; the live Squarespace site handles its own controller. */
 (() => {
-  const root = document.querySelector("#process .vertical-sticky-process-flow");
+  const root = document.querySelector(".ccb-component-test #process .vertical-sticky-process-flow");
   if (!root) return;
   const steps = [...root.querySelectorAll(".vspf-step")];
   const milestones = [...root.querySelectorAll(".vspf-milestone")];
@@ -414,5 +401,3 @@
   mobile.addEventListener("change", modeChange);
 })();
 </script>
-</body>
-</html>
