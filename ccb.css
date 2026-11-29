@@ -1,0 +1,674 @@
+/* Imports */
+ @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+ @import url('https://fonts.googleapis.com/css2?family=Story+Script&display=swap');
+
+/*nav bar transparent*/
+ body.homepage header#header {
+     position: absolute !important;
+     background: transparent !important;
+}
+ body.homepage .header-announcement-bar-wrapper {
+     background: transparent !important;
+     position: absolute !important;
+}
+/*nav bar*/
+ .header-nav-folder-content {
+     background: #0E0A44 !important;
+     min-width: 100px !important;
+     border: 1px solid white;
+     border-radius: 8px;
+     transition: all 0.3s ease-in-out !important;
+}
+ .header-nav-folder-item {
+     transition: 0.8s;
+     border-radius: 5px;
+     padding-inline: 10px;
+}
+ .header-nav-folder-item:hover {
+     background: #0A007A;
+}
+/*header gradient*/
+ .page-section:nth-child(1){
+    background: linear-gradient(#0E0A44, #E9F3FD)!important;
+}
+ .page-section:nth-child(1) .section-background{
+    background-color:transparent!important
+}
+ footer, footer * {
+    background-color: #0E0A44!important;
+}
+ .gallery-caption {
+     color: white;
+     transform: translateY(-150%);
+}
+ .gallery-caption-wrapper {
+     overflow: unset;
+}
+ .gallery-caption p.gallery-caption-content {
+     font-size: 250%;
+     font-weight: bold;
+     font-style: italic;
+     word-wrap: break-word;
+     text-align: center;
+     line-height: 100%;
+}
+/*form submission test*/
+ .form-submission-text {
+     text-align: center;
+     font-size: 2rem;
+     color: white;
+     background: #0A007A;
+     border: 2px solid white;
+     border-radius: 30px;
+}
+/*post submit text color*/
+ div.form-submission-text {
+     color: white !important;
+}
+/* Squarespace section integration */
+ .page-section:has(.ccb.hero-viewport) {
+     min-height: 100svh !important;
+     box-sizing: border-box;
+}
+/* Component foundation and design tokens */
+ .ccb {
+     --ccb-fg: #0E0A44;
+     --ccb-fg-muted: #504D75;
+     --ccb-accent: #06729B;
+     --ccb-emphasis: #EB7750;
+     --ccb-link: #06729B;
+     --ccb-bg: #ffffff;
+     --ccb-font: "Inter", Arial, sans-serif;
+     --ccb-emphasis-font: "Story Script", sans-serif;
+     --ccb-sketch-stroke: 0.15em;
+     color: var(--ccb-fg);
+     font-family: var(--ccb-font);
+}
+ .ccb * {
+     padding: 0;
+     margin: 0;
+}
+/* Themes */
+ .ccb-light {
+     --ccb-fg: #0E0A44;
+     --ccb-fg-muted: #504D75;
+     --ccb-accent: #06729B;
+     --ccb-emphasis: #EB7750;
+     --ccb-link: #06729B;
+     --ccb-bg: #ffffff;
+}
+ .ccb-dark {
+     --ccb-fg: #F5F5F4;
+     --ccb-fg-muted: #DFEFF2;
+     --ccb-accent: #78D4EE;
+     --ccb-emphasis: #FCB89A;
+     --ccb-link: #78D4EE;
+     --ccb-bg: #0E0A44;
+}
+/* Shared element defaults */
+ .ccb h2, .ccb h3, .ccb p, .ccb li {
+     color: inherit;
+}
+ .ccb a {
+     color: var(--ccb-link);
+     text-decoration-color: currentColor;
+     text-underline-offset: 0.15em;
+}
+/* Layout primitives */
+ .ccb .flex-horizontal {
+     display: flex;
+     flex-direction: row;
+     flex-wrap: wrap;
+     gap: clamp(1.5rem, 3vw, 3rem);
+     align-items: flex-start;
+     justify-content: space-between;
+}
+ .ccb .flex-vertical {
+     display: flex;
+     flex-direction: column;
+     gap: clamp(0.5rem, 1vw, 2rem);
+     align-items: stretch;
+}
+ .ccb .flex-center {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     text-align: center;
+}
+ .ccb .flex-title {
+     color: var(--ccb-fg);
+}
+ .ccb .flex-body {
+     color: var(--ccb-fg-muted);
+}
+ .ccb .flex-horizontal > .flex-title {
+     flex: 1 1 250px;
+}
+ .ccb .flex-horizontal > .flex-body {
+     flex: 2 1 350px;
+}
+ .ccb .flex-body > * + * {
+     margin-top: 1em;
+}
+/* Flex-item sizing when used in .flex-horizontal */
+ .ccb .signal-grid {
+     box-sizing: border-box;
+     flex: 4 1 34rem;
+     min-inline-size: min(100%, 20rem);
+    /* Allows the component to respond to its own width. */
+     container-type: inline-size;
+}
+/* Full-width behavior when used in .flex-vertical */
+ .ccb .flex-vertical > .signal-grid {
+     flex: 0 0 auto;
+     inline-size: 100%;
+}
+/* Pricing component */
+ .ccb.pricing {
+     box-sizing: border-box;
+     display: flex;
+     flex-direction: column;
+     height: 100%;
+     min-height: 100%;
+}
+ .ccb .pricing-grid {
+     display: grid;
+     flex: 1 1 auto;
+     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+     gap: clamp(1rem, 2vw, 1.5rem);
+     margin-top: clamp(2rem, 4vw, 3.5rem);
+     min-height: 0;
+}
+ .ccb .price-card {
+     background: color-mix(in srgb, var(--ccb-fg) 7%, transparent);
+     border: 1px solid color-mix(in srgb, var(--ccb-fg) 24%, transparent);
+     border-radius: 0.35rem;
+     box-sizing: border-box;
+     color: var(--ccb-fg);
+     display: flex;
+     flex-direction: column;
+     height: 100%;
+     padding: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+ .ccb .price-card-intake {
+     background: transparent;
+     border-style: dashed;
+}
+ .ccb .price-card-featured {
+     background: var(--ccb-fg);
+     color: var(--ccb-bg);
+}
+ .ccb .price-card-step {
+     color: var(--ccb-accent);
+     font-family: "DM Mono", ui-monospace, monospace;
+     font-size: 0.72rem;
+     letter-spacing: 0.06em;
+     line-height: 1.3;
+}
+ .ccb .price-card-name {
+     color: inherit;
+     font-family: "Inter", Arial, sans-serif;
+     font-size: clamp(1.25rem, 1vw + 1rem, 1.7rem);
+     font-weight: 500;
+     letter-spacing: -0.03em;
+     line-height: 1.1;
+     margin-top: 1.25rem;
+}
+ .ccb .price-card-price {
+     color: var(--ccb-accent);
+     font-family: "adobe-caslon-pro", Georgia, serif;
+     font-size: clamp(2.8rem, 3vw + 1rem, 4.25rem);
+     font-style: italic;
+     font-weight: 400;
+     letter-spacing: -0.05em;
+     line-height: 0.95;
+     margin-top: 1.5rem;
+}
+ .ccb .price-card-featured .price-card-price {
+     color: #065573;
+}
+ .ccb .price-card-description {
+     color: inherit;
+     line-height: 1.6;
+     margin-top: 1.5rem;
+     opacity: 0.78;
+}
+ .ccb .price-card-total {
+     border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+     color: inherit;
+     font-size: 0.9rem;
+     font-weight: 500;
+     line-height: 1.4;
+     margin-top: auto;
+     padding-top: 1.25rem;
+}
+ .ccb .pricing-note {
+     align-self: flex-end;
+     text-align: right;
+     color: var(--ccb-fg-muted);
+     font-size: clamp(0.75rem, 0.4vw + 0.65rem, 0.9rem);
+     line-height: 1.45;
+     margin-top: clamp(1.25rem, 2vw, 1.75rem);
+     max-width: 42rem;
+     padding-top: 1rem;
+}
+ .ccb .pricing-note a {
+     color: var(--ccb-accent);
+     font-weight: 500;
+}
+/* Button component */
+ .ccb .button-row {
+     display: flex;
+     justify-content: center;
+     margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+ .ccb .button {
+     align-items: center;
+     background: var(--ccb-fg);
+     border: 1px solid var(--ccb-fg);
+     border-radius: 999px;
+     box-sizing: border-box;
+     color: var(--ccb-bg);
+     display: inline-flex;
+     font-family: var(--ccb-font);
+     font-size: clamp(0.9rem, 0.5vw + 0.75rem, 1rem);
+     font-weight: 500;
+     gap: 0.75em;
+     justify-content: center;
+     letter-spacing: -0.01em;
+     line-height: 1.2;
+     min-height: 3.25rem;
+     padding: 0.8rem 1.35rem 0.8rem 1.5rem;
+     text-align: center;
+     text-decoration: none;
+     transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+ .ccb .button::after {
+     content: "→";
+     font-size: 1.25em;
+     line-height: 1;
+     transition: transform 160ms ease;
+}
+ .ccb .button:hover {
+     background: var(--ccb-accent);
+     border-color: var(--ccb-accent);
+     color: var(--ccb-bg);
+     transform: translateY(-2px) scale(1.1);
+}
+ .ccb .button:hover::after {
+     transform: translateX(0.18em);
+}
+ .ccb .button:focus-visible {
+     outline: 3px solid var(--ccb-accent);
+     outline-offset: 4px;
+}
+ .ccb .button-secondary {
+     background: transparent;
+     border-color: color-mix(in srgb, var(--ccb-fg) 55%, transparent);
+     color: var(--ccb-fg);
+}
+ .ccb .button-secondary:hover {
+     background: color-mix(in srgb, var(--ccb-fg) 10%, transparent);
+     border-color: var(--ccb-fg);
+     color: var(--ccb-fg);
+     transform: translateY(-2px) scale(1.1);
+}
+/* FAQ component */
+ .ccb .faq-list {
+     border-top: 1px solid color-mix(in srgb, var(--ccb-fg) 26%, transparent);
+     margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+ .ccb .faq-item {
+     border-bottom: 1px solid color-mix(in srgb, var(--ccb-fg) 26%, transparent);
+}
+ .ccb .faq-question {
+     align-items: center;
+     color: var(--ccb-fg);
+     cursor: pointer;
+     display: flex;
+     font-size: clamp(1.05rem, 0.7vw + 0.85rem, 1.35rem);
+     font-weight: 500;
+     gap: 1.25rem;
+     justify-content: space-between;
+     line-height: 1.25;
+     list-style: none;
+     padding: clamp(1.25rem, 2.2vw, 1.75rem) 0;
+}
+ .ccb .faq-question::-webkit-details-marker {
+     display: none;
+}
+ .ccb .faq-question::after {
+     color: var(--ccb-accent);
+     content: "+";
+     flex: 0 0 auto;
+     font-family: var(--ccb-emphasis-font);
+     font-size: clamp(1.8rem, 2vw, 2.5rem);
+     font-weight: 400;
+     line-height: 0.8;
+     transition: transform 180ms ease;
+}
+ .ccb .faq-item[open] .faq-question::after {
+     transform: rotate(45deg);
+}
+ .ccb .faq-answer {
+     color: var(--ccb-fg-muted);
+     max-width: 70ch;
+     padding: 0 clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 2.5vw, 2rem) 0;
+}
+ .ccb .faq-question:focus-visible {
+     outline: 3px solid var(--ccb-accent);
+     outline-offset: -0.25rem;
+}
+/* Base typography */
+ .ccb h2 {
+     font-size: clamp(2.8rem, 4vw + 1rem, 5rem);
+     line-height: 0.95;
+     letter-spacing: -0.04em;
+     color: var(--ccb-fg);
+}
+ .ccb h3, .ccb h2.h2-small {
+     font-size: clamp(1.5rem, 3vw + 1rem, 3.5rem);
+     line-height: 1.08;
+     letter-spacing: -0.025em;
+     color: var(--ccb-fg);
+}
+ .ccb p {
+     font-weight: 400;
+     font-size: clamp(0.8rem, calc(0.6vw + 0.5rem), 1.3rem);
+     line-height: 1.6;
+}
+ .ccb li {
+     font-weight: 300;
+     font-size: clamp(0.75rem, calc(0.6vw + 0.5rem), 1.2rem);
+     line-height: 1.6;
+}
+ .ccb .eyebrow {
+     font-family: "DM Mono", monospace;
+     font-weight: 400;
+     font-size: clamp(0.8rem, calc(0.6vw + 0.3rem), 1rem);
+     color: var(--ccb-accent);
+}
+/* Quote component */
+ .ccb .quote {
+     color: var(--ccb-fg);
+     font-size: clamp(1.5rem, 1.3vw + 1rem, 2.1rem);
+     font-weight: 300;
+     line-height: 1.55;
+     margin: 0 auto;
+     max-width: 38ch;
+     text-align: center;
+}
+/* List components */
+ .ccb .standard-list {
+     list-style-position: inside;
+     padding-left: 0;
+}
+ .ccb .standard-list li::marker {
+     content: "◆\2002\2002";
+     color: var(--ccb-accent);
+}
+ .ccb .flex-horizontal > .flex-list {
+     flex: 1 2 150px;
+     min-width: min(100%, 400px);
+     align-self: center;
+     display: flex;
+     flex-direction: column;
+     gap: clamp(0.5rem, 1.2vw, 1rem);
+}
+ .ccb .flex-list > li {
+     flex: 1;
+     display: flex;
+     align-items: center;
+     padding: clamp(0.5rem, 1.5vw, 1rem);
+     box-sizing: border-box;
+     color: var(--ccb-fg-muted);
+     font-size: clamp(1.1rem, 0.7rem + 1vw, 1.6rem);
+     font-weight: 400;
+     line-height: 1.25;
+}
+ .ccb .flex-list > li::before {
+     content: "✦\2002\2002";
+     flex: 0 0 auto;
+     color: var(--ccb-accent);
+     font-size: clamp(1.1rem, 0.7rem + 1vw, 2.2em);
+}
+/* Text utilities */
+ .ccb .text-center {
+     text-align: center;
+}
+ .ccb .emphasis {
+     color: var(--ccb-emphasis);
+     font-family: var(--ccb-emphasis-font);
+     font-size: clamp(0.8rem, 0.5vw + 0.8rem, 1.65rem);
+     font-weight: 500;
+     font-style: normal;
+     line-height: 0.95;
+}
+/* Sketch-mark components */
+ .ccb .text-sketch-underline {
+     position: relative;
+     display: inline-block;
+     white-space: nowrap;
+}
+ .ccb .text-sketch-underline::after {
+     content: "";
+     position: absolute;
+     left: -0.05em;
+     right: -0.05em;
+     bottom: -0.12em;
+     border-bottom: var(--ccb-sketch-stroke) solid var(--ccb-accent);
+     border-radius: 50%;
+     transform: rotate(-1.5deg);
+     pointer-events: none;
+}
+ .ccb .text-sketch-circle {
+     color: var(--ccb-emphasis);
+     display: inline-block;
+     position: relative;
+     white-space: nowrap;
+}
+ .ccb .text-sketch-circle__stroke {
+     color: currentColor;
+     height: calc(100% + 0.85em);
+     left: -0.38em;
+     overflow: visible;
+     pointer-events: none;
+     position: absolute;
+     top: -0.42em;
+     width: calc(100% + 0.76em);
+}
+ .ccb .text-sketch-circle__stroke path {
+     fill: none;
+     stroke: currentColor;
+     stroke-linecap: round;
+     stroke-linejoin: round;
+     stroke-width: 2.8;
+}
+/* Responsive overrides */
+ @media (max-width: 900px) {
+     .ccb .pricing-grid {
+         grid-template-columns: 1fr;
+    }
+}
+
+/* SIGNAL: layouts */
+/* Shared signal component foundation */
+.ccb .signal-grid,
+.ccb .signal-column {
+  box-sizing: border-box;
+  flex: 1 1 30rem;
+  min-inline-size: min(100%, 20rem);
+}
+
+.ccb .signal-grid > ul,
+.ccb .signal-column > ul {
+  --signal-rule: color-mix(in srgb, var(--ccb-fg) 22%, transparent);
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid var(--signal-rule);
+}
+
+.ccb .signal-grid > ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ccb .signal-column > ul {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ccb .signal-grid > ul > li,
+.ccb .signal-column > ul > li {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: clamp(1.5rem, 2.5vw, 2.4rem);
+  background: var(--ccb-bg);
+  color: var(--ccb-fg-muted);
+}
+
+/* Grid dividers */
+.ccb .signal-grid > ul > li:nth-child(even) {
+  border-inline-start: 1px solid var(--signal-rule);
+}
+
+.ccb .signal-grid > ul > li:nth-child(n + 3) {
+  border-block-start: 1px solid var(--signal-rule);
+}
+
+/* Column dividers */
+.ccb .signal-column > ul > li + li {
+  border-block-start: 1px solid var(--signal-rule);
+}
+
+/* Shared signal typography */
+.ccb .signal-grid h3,
+.ccb .signal-column h3 {
+  margin: 0;
+  color: var(--ccb-fg);
+  font-family: "adobe-caslon-pro", Georgia, serif;
+  font-size: clamp(1.4rem, 1.85vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.ccb .signal-grid p,
+.ccb .signal-column p {
+  /*max-inline-size: 48ch;*/
+  margin: 0.65rem 0 0;
+  color: var(--ccb-fg-muted);
+  font-size: clamp(0.95rem, 1.05vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Editorial sequence: a connected, numbered content progression */
+.ccb .editorial-sequence {
+  --sequence-rule: color-mix(in srgb, var(--ccb-fg) 22%, transparent);
+  --sequence-rail-width: clamp(3.25rem, 6vw, 5.5rem);
+  --sequence-rail-center: clamp(1.625rem, 3vw, 2.75rem);
+
+  position: relative;
+  list-style: none;
+  margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+  padding: 0;
+  counter-reset: sequence;
+}
+
+/* The continuous visual thread */
+.ccb .editorial-sequence::before {
+  content: "";
+  position: absolute;
+  inset-block: 1.25rem;
+  inset-inline-start: var(--sequence-rail-width);
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--ccb-accent) 55%, transparent) 7%,
+    color-mix(in srgb, var(--ccb-accent) 55%, transparent) 93%,
+    transparent
+  );
+}
+
+.ccb .editorial-sequence > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--sequence-rail-width) minmax(0, 1fr);
+  gap: clamp(0.9rem, 1.8vw, 2rem);
+  padding-block: clamp(1.25rem, 2.5vw, 2.5rem);
+  counter-increment: sequence;
+}
+
+.ccb .editorial-sequence > li + li {
+  border-block-start: 1px solid var(--sequence-rule);
+}
+
+/* Sequence marker */
+.ccb .editorial-sequence > li::before {
+  content: counter(sequence, decimal-leading-zero);
+  grid-column: 1;
+  grid-row: 1;
+  z-index: 1;
+  justify-self: center;
+
+  display: grid;
+  place-items: center;
+  inline-size: 1.85em;
+  block-size: 2.2em;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--ccb-bg);
+
+  color: color-mix(in srgb, var(--ccb-emphasis) 72%, var(--ccb-bg));
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: clamp(1.05rem, 1.9vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: -0.08em;
+  line-height: 1;
+}
+
+.ccb .editorial-sequence > li > div {
+  grid-column: 2;
+  position: relative;
+  padding-inline-start: 0;
+}
+
+.ccb .editorial-sequence h3 {
+  margin: 0;
+  color: var(--ccb-fg);
+  font-family: "adobe-caslon-pro", Georgia, serif;
+  font-size: clamp(1.3rem, 1.85vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.ccb .editorial-sequence p {
+  margin: 0.7rem 0 0;
+  color: var(--ccb-fg-muted);
+  font-size: clamp(0.95rem, 1vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.58;
+}
+
+/* A quiet accent shift without turning rows into cards */
+.ccb .editorial-sequence > li:nth-child(even) h3 {
+  color: var(--ccb-accent);
+}
+
+/* Preserve the existing grid's mobile behavior */
+@media (max-width: 544px) {
+  .ccb .signal-grid > ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ccb .signal-grid > ul > li:nth-child(even) {
+    border-inline-start: 0;
+  }
+
+  .ccb .signal-grid > ul > li + li {
+    border-block-start: 1px solid var(--signal-rule);
+  }
+}
