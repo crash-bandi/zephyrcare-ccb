@@ -1,5 +1,5 @@
 <!-- CCB Squarespace test fixture: paste into one Code Block.
-     Requires ccb.css through Header Code Injection; no other external resources. -->
+     Requires ccb.css and the page-specific SVG sprite loader (icons/ccb-icons.svg). -->
 <style>
     /* Harness-only layout. Do not copy these rules into ccb.css. */
     .ccb-component-test.test-shell { box-sizing: border-box; width: 100%; background: #f2f4f8; font-family: Inter, Arial, sans-serif; max-width: 1280px; margin: 0 auto; padding: clamp(1rem, 4vw, 3.5rem); }
@@ -182,19 +182,19 @@
   <section class="test-case" id="tiles" aria-labelledby="tiles-title">
     <div class="ccb ccb-light">
       <div class="test-intro">
-        <span class="eyebrow">.list-tile-grid · .list-tile · .hover-effect</span>
+        <span class="eyebrow">.list-tile-grid · .list-tile · .hover-effect · .icon · SVG sprite</span>
         <h2 id="tiles-title">List tiles and interaction</h2>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Hover across the tiles, use Tab to focus links, and verify touch target padding on touch devices.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Hover across tiles, use Tab to focus links, and verify touch padding and all five icons from the shared SVG sprite.</p>
       </div>
       <div class="list-tile-grid hover-effect">
         <article class="list-tile">
-          <svg class="list-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="#ccb-icon-graduation-cap"></use></svg>
           <h3>Linked category</h3>
           <p class="list-tile-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
           <ul><li><a href="#tiles">Linked item A</a></li><li><a href="#tiles">Linked item B</a></li><li><a href="#tiles">Linked item C</a></li></ul>
         </article>
         <article class="list-tile">
-          <svg class="list-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="#ccb-icon-stethoscope"></use></svg>
           <h3>Mixed category</h3>
           <ul><li><a href="#tiles">Linked item D</a></li><li>Plain item (no link)</li><li><a href="#tiles">Linked item E</a></li></ul>
         </article>
@@ -202,6 +202,24 @@
           <h3>Text-only category</h3>
           <p class="list-tile-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque consequat magna sed aliquet luctus.</p>
           <ul><li>Static description</li><li><a href="#tiles">Another link</a></li></ul>
+        </article>
+      </div>
+      <p class="test-caption">Icon library: .ccb .icon / shared SVG sprite</p>
+      <div class="list-tile-grid" aria-label="Additional hosted SVG icons">
+        <article class="list-tile">
+          <svg class="icon" aria-hidden="true"><use href="#ccb-icon-scale"></use></svg>
+          <h3>Scale icon</h3>
+          <p class="list-tile-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </article>
+        <article class="list-tile">
+          <svg class="icon" aria-hidden="true"><use href="#ccb-icon-award"></use></svg>
+          <h3>Award icon</h3>
+          <p class="list-tile-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </article>
+        <article class="list-tile">
+          <svg class="icon" aria-hidden="true"><use href="#ccb-icon-compass"></use></svg>
+          <h3>Compass icon</h3>
+          <p class="list-tile-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
         </article>
       </div>
       <p class="test-caption">.list-tile.hover-effect — standalone (not in a hover-effect grid)</p>
