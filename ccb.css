@@ -744,6 +744,25 @@
     color: var(--ccb-accent);
 }
 
+/* Shared inline SVG icon style */
+.ccb .icon {
+    display: inline-block;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--ccb-accent);
+}
+
+/* List Tile-specific icon spacing */
+.ccb .list-tile .icon {
+    margin-bottom: 1.25rem;
+}
+
 /* Heading */
 .ccb .list-tile h3 {
     margin: 0;
