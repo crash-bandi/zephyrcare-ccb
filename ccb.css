@@ -234,6 +234,42 @@
      margin-top: 1.5rem;
      opacity: 0.78;
 }
+/* Optional "what's included" sub-component within a pricing card */
+ .ccb .price-card-list-title {
+     color: inherit;
+     font-family: var(--ccb-font);
+     font-size: 0.9rem;
+     font-weight: 600;
+     line-height: 1.4;
+     margin: 1.5rem 0 0;
+ }
+ .ccb .price-card-list {
+     list-style: none;
+     display: grid;
+     gap: 0.65rem;
+     margin: 1rem 0 1.5rem;
+     padding: 0;
+ }
+ .ccb .price-card-list li {
+     display: flex;
+     align-items: flex-start;
+     gap: 0.75rem;
+     color: inherit;
+     font-size: clamp(0.85rem, 0.3vw + 0.8rem, 1rem);
+     font-weight: 400;
+     line-height: 1.5;
+ }
+ .ccb .price-card-list li::before {
+     content: "✓";
+     color: var(--ccb-accent);
+     flex: 0 0 auto;
+     font-size: 1.05em;
+     font-weight: 700;
+     line-height: 1.5;
+ }
+ .ccb .price-card-featured .price-card-list li::before {
+     color: var(--ccb-bg);
+ }
  .ccb .price-card-total {
      border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
      color: inherit;
