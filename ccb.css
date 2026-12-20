@@ -481,6 +481,14 @@
      font-style: normal;
      line-height: 0.95;
 }
+ .ccb .editorial-note {
+     font-size: 0.8rem;
+     font-style: italic;
+     font-weight: 400;
+     line-height: 1.5;
+     color: var(--ccb-fg-muted);
+     margin-top: 1rem;
+}
 /* Sketch-mark components */
  .ccb .text-sketch-underline {
      position: relative;
