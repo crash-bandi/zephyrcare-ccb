@@ -481,7 +481,8 @@
      font-style: normal;
      line-height: 0.95;
 }
- .ccb .editorial-note {
+ .ccb .editorial-note,
+ .ccb .editorial-sequence p.editorial-note {
      font-size: 0.8rem;
      font-style: italic;
      font-weight: 400;
